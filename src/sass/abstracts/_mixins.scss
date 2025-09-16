@@ -1,0 +1,62 @@
+@use './../abstracts/variables'  as *;
+
+@mixin breakpoint($bp) {
+  @if $bp == tablet {
+    @media (min-width: $bp-tablet) {
+      @content;
+    }
+  }
+
+  @if $bp == desktop {
+    @media (min-width: $bp-desktop) {
+      @content;
+    }
+  }
+}
+
+@mixin footer($bgcolor, $color) {
+  padding: 30px 25px;
+  background-color: $bgcolor;
+  display: flex;
+  flex-direction: column;
+  row-gap: 40px;
+
+  @include breakpoint(tablet) {
+    flex-direction: row;
+    align-items: start;
+    column-gap: 120px;
+  }
+
+  @include breakpoint(desktop) {
+    column-gap: 200px;
+    padding: 60px 165px;
+  }
+
+  &>img {
+    width: 150px;
+    height: auto;
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 16px;
+    color: $color;
+    font-family: $outfit-font;
+    line-height: 26px;
+
+    @include breakpoint(desktop) {
+      font-size: 18px;
+      line-height: 28px;
+      max-width: 440px;
+    }
+  }
+
+  .social-networks {
+    display: flex;
+    column-gap: 18px;
+
+    @include breakpoint(desktop) {
+      justify-content: space-around;
+    }
+  }
+}

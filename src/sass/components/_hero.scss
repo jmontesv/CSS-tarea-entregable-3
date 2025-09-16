@@ -1,0 +1,108 @@
+@use './../abstracts/variables'  as *;
+@use './../abstracts/mixins'  as *;
+
+section#hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    padding: 0 12px;
+    margin-bottom: 120px;
+
+    @include breakpoint(tablet) {
+        background-image: url("/images/hero.jpg");
+        background-color: $white;
+        background-size: contain;
+        background-repeat: no-repeat;
+        height: 700px;
+        justify-content: center;
+        row-gap: 40px;
+    } 
+
+    @include breakpoint(desktop) {
+        background-image: url("/images/hero.jpg"), linear-gradient(to right, black 40%, white 40%);
+        background-position: center;
+    }
+
+    img {
+        margin: 0 -12px;
+        @include breakpoint(tablet) {
+            display: none;
+        }   
+    }
+
+    h1 {
+        font-size: 60px;
+        font-weight: 900;
+        text-transform: uppercase;
+        max-width: 288px;
+        @include breakpoint(tablet) {
+            margin-left: 51%;
+        }  
+
+        @include breakpoint(desktop) {
+            display: inline-block;
+            position: absolute;
+            top: 120px;
+            left: -520px;
+            color: $white;
+            font-size: 96px;
+            line-height: 98px;
+            max-width: 450px;
+        }
+    }
+
+    p {
+        color: $gray;
+        font-family: $outfit-font;
+        line-height: 28px; 
+        font-size: 18px;
+        font-weight: 400; 
+        @include breakpoint(tablet) {
+            margin-left: 51%;
+            max-width: 350px;
+        } 
+        
+        @include breakpoint(desktop) {
+            max-width: 300px;
+            margin-left: 62%;
+            margin-top: -15%;
+        }
+    }
+
+    a {
+        position: relative;
+        text-decoration: none;
+        color: $white;
+        background-color: $black;
+        width: max-content;
+        padding: 0;
+        font-size: 20px;
+        padding: 18px 24px;
+        letter-spacing: 4px;
+        @include breakpoint(tablet) {
+            margin-left: 51%;
+        } 
+
+        @include breakpoint(desktop) {
+            margin-left: 62%;
+            margin-top: 40px;
+        }
+
+       &::after {
+            position: absolute;
+            top: 0;
+            right: -56px;
+            content: "";
+            display: block;
+            width: 56px;
+            height: 100%;
+            background-color: $brown;
+            background-image: url("/images/arrow.svg");
+            background-position: center;
+            background-size: 10px;
+            background-repeat: no-repeat;
+       }
+    }
+}
+
